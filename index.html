@@ -1,42 +1,1001 @@
-https://studio.code.org/courses/express-2025/units/1/lessons/1/levels/2?redirect_warning=true
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل اختصارات مايكروسوفت أوفيس الاحترافي | Word • Excel • PowerPoint</title>
+  <!-- استيراد خط Cairo من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- استيراد Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#0f172a',
+              900: '#1e293b',
+              800: '#1e3a8a',
+            },
+            word: {
+              DEFAULT: '#2b579a',
+              light: '#eff6ff',
+              border: '#bfdbfe',
+            },
+            excel: {
+              DEFAULT: '#217346',
+              light: '#ecfdf5',
+              border: '#a7f3d0',
+            },
+            ppt: {
+              DEFAULT: '#d24726',
+              light: '#fff7ed',
+              border: '#fed7aa',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-surface: #f8fafc;
+      --card-bg: #ffffff;
+      --navy-start: #0f172a;
+      --navy-end: #1e3a8a;
+      --word-color: #2b579a;
+      --excel-color: #217346;
+      --ppt-color: #d24726;
+    }
 
+    html {
+      scroll-behavior: smooth;
+    }
 
-https://studio.code.org/s/mc/stage/1/puzzle/1
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-surface);
+      color: #1e293b;
+      overflow-x: hidden;
+    }
 
+    /* خلفية التدرج التنفيذي لقسم البطل */
+    .hero-gradient {
+      background: linear-gradient(135deg, var(--navy-start) 0%, #172554 55%, var(--navy-end) 100%);
+    }
 
+    /* تصميم أزرار لوحة المفاتيح ثلاثية الأبعاد */
+    .kbd-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      padding: 0.25rem 0.6rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1;
+      border-bottom-width: 3px;
+      border-radius: 0.5rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      letter-spacing: 0.02em;
+      user-select: none;
+    }
 
-https://studio.code.org/courses/express-2025/units/1/lessons/6/levels/1?redirect_warning=true
+    /* تأثير الارتفاع عند تمرير المؤشر على البطاقات */
+    .shortcut-card {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
 
-https://studio.code.org/courses/express-2025/units/1/lessons/8/levels/1
+    .shortcut-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.12);
+    }
 
-https://studio.code.org/courses/coursed-2025/units/1/lessons/13/levels/1
+    /* إخفاء شريط التمرير الأفقي لأزرار الفلترة في الجوال */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
 
-https://studio.code.org/courses/express-2025/units/1/lessons/17/levels/6?redirect_warning=true
-https://studio.code.org/courses/applab-intro/units/1/lessons/1/levels/2
+  <!-- رأس الصفحة وقسم البطل (Hero Section) -->
+  <header class="hero-gradient text-white relative overflow-hidden shadow-lg">
+    <!-- عناصر زخرفية هندسية خفيفة في الخلفية -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-400 blur-3xl"></div>
+      <div class="absolute bottom-0 right-10 w-80 h-80 rounded-full bg-indigo-300 blur-3xl"></div>
+    </div>
 
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16 relative z-10">
+      <!-- الشريط العلوي: الشعار ومفتاح التبديل بين Windows و Mac -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-inner">
+            <!-- أيقونة لوحة مفاتيح SVG -->
+            <svg class="w-6 h-6 text-blue-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="5" width="20" height="14" rx="2.5" />
+              <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-300 block">مرجع الإنتاجية الاحترافي</span>
+            <span class="text-base font-bold text-white">Microsoft 365 Shortcuts</span>
+          </div>
+        </div>
 
-https://studio.code.org/projects/applab/9084b46e-836e-4cb8-8c90-119c5983
-g
+        <!-- مفتاح التبديل بين نظام Windows و Mac -->
+        <div class="flex items-center gap-3 bg-slate-900/60 backdrop-blur-md p-1.5 rounded-2xl border border-white/15" role="group" aria-label="اختيار نظام التشغيل">
+          <span class="text-xs text-slate-300 pr-2 hidden md:inline">نظام التشغيل:</span>
+          <button id="os-win-btn" type="button" onclick="setOS('windows')" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all bg-white text-slate-900 shadow-sm">
+            <!-- أيقونة Windows SVG -->
+            <svg class="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 5.3v6.2h7.4V4.2L3 5.3zm0 13.4l7.4 1.1v-7.3H3v6.2zm8.4 1.2L21 21.3v-8.8h-9.6v7.4zm0-15.8v7.4H21V2.7l-9.6 1.4z"/>
+            </svg>
+            <span>Windows</span>
+          </button>
+          <button id="os-mac-btn" type="button" onclick="setOS('mac')" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all text-slate-300 hover:text-white">
+            <!-- أيقونة Apple/Command SVG -->
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+            </svg>
+            <span>Mac (⌘)</span>
+          </button>
+        </div>
+      </div>
 
-https://code.org/en-US/tools/app-lab
+      <!-- العنوان الرئيسي والوصف -->
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs sm:text-sm font-semibold mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>أكثر من 27 اختصاراً أساسياً لتسريع عملك اليومي</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+          دليل اختصارات مايكروسوفت أوفيس
+        </h1>
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
+          ضاعف سرعتك وإنتاجيتك في <span class="text-blue-300 font-bold">Word</span> و<span class="text-emerald-300 font-bold">Excel</span> و<span class="text-orange-300 font-bold">PowerPoint</span> دون الحاجة لرفع يدك عن لوحة المفاتيح. انقر على أي بطاقة لنسخ الاختصار فوراً.
+        </p>
 
-https://studio.code.org/projects/applab/3c3821ac-289d-4f93-b0b6-48d1c9575ef1
+        <!-- شريط البحث الفوري -->
+        <div class="relative max-w-2xl mx-auto">
+          <div class="relative flex items-center">
+            <span class="absolute right-4 text-slate-400 pointer-events-none">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="M21 21l-4.35-4.35" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="ابحث عن اختصار أو وظيفة... مثل: نسخ، تجميد، شريحة، دالة، جدول"
+              aria-label="ابحث عن اختصار أو وظيفة"
+              class="w-full pr-12 pl-12 py-4 rounded-2xl bg-white text-slate-900 placeholder-slate-400 text-sm sm:text-base font-medium shadow-xl border-2 border-transparent focus:border-blue-400 focus:outline-none transition-all"
+            >
+            <button
+              id="clear-search-btn"
+              type="button"
+              onclick="clearSearch()"
+              aria-label="مسح البحث"
+              class="hidden absolute left-3 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+            >
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-]
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
 
-https://studio.code.org/projects/applab/3c3821ac-289d-4f93-b0b6-48d1c9575ef1
+    <!-- قسم التبويبات والفلاتر التفاعلية -->
+    <nav aria-label="تصفية الاختصارات" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 mb-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- أزرار تصفية التطبيقات -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" id="app-filter-container">
+          <button type="button" data-app="all" onclick="setAppFilter('all')" class="app-tab active shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-slate-900 text-white shadow-sm">
+            <span>الكل</span>
+            <span id="count-all" class="px-2 py-0.5 text-xs rounded-full bg-white/20 text-white">0</span>
+          </button>
 
+          <button type="button" data-app="word" onclick="setAppFilter('word')" class="app-tab shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-word">
+            <span class="w-5 h-5 rounded-md bg-word text-white text-xs font-extrabold flex items-center justify-center">W</span>
+            <span>Word - وورد</span>
+            <span id="count-word" class="px-2 py-0.5 text-xs rounded-full bg-slate-200/80 text-slate-700">0</span>
+          </button>
 
+          <button type="button" data-app="excel" onclick="setAppFilter('excel')" class="app-tab shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-excel">
+            <span class="w-5 h-5 rounded-md bg-excel text-white text-xs font-extrabold flex items-center justify-center">X</span>
+            <span>Excel - إكسل</span>
+            <span id="count-excel" class="px-2 py-0.5 text-xs rounded-full bg-slate-200/80 text-slate-700">0</span>
+          </button>
 
+          <button type="button" data-app="powerpoint" onclick="setAppFilter('powerpoint')" class="app-tab shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-orange-50 hover:text-ppt">
+            <span class="w-5 h-5 rounded-md bg-ppt text-white text-xs font-extrabold flex items-center justify-center">P</span>
+            <span>PowerPoint - باوربوينت</span>
+            <span id="count-powerpoint" class="px-2 py-0.5 text-xs rounded-full bg-slate-200/80 text-slate-700">0</span>
+          </button>
+        </div>
 
+        <!-- الفلتر الثانوي حسب نوع المهمة -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100" id="workflow-filter-container">
+          <button type="button" data-workflow="all" onclick="setWorkflowFilter('all')" class="workflow-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-blue-50 text-blue-700 border border-blue-200">
+            جميع المهام
+          </button>
+          <button type="button" data-workflow="formatting" onclick="setWorkflowFilter('formatting')" class="workflow-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100">
+            التنسيق والتحرير
+          </button>
+          <button type="button" data-workflow="navigation" onclick="setWorkflowFilter('navigation')" class="workflow-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100">
+            التنقل والعرض
+          </button>
+          <button type="button" data-workflow="data_slides" onclick="setWorkflowFilter('data_slides')" class="workflow-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100">
+            الجداول والدوال والشرائح
+          </button>
+        </div>
+      </div>
+    </nav>
 
+    <!-- شريط حالة النتائج -->
+    <div class="flex items-center justify-between mb-5 px-1">
+      <p id="results-summary" class="text-sm font-semibold text-slate-600">
+        يتم عرض جميع الاختصارات المتاحة
+      </p>
+      <span class="text-xs text-slate-400 hidden sm:inline-flex items-center gap-1.5">
+        <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        انقر على أي بطاقة لنسخ الاختصار
+      </span>
+    </div>
 
+    <!-- شبكة بطاقات الاختصارات -->
+    <section aria-label="قائمة الاختصارات">
+      <div id="shortcuts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- يتم توليد البطاقات ديناميكياً عبر JavaScript -->
+      </div>
 
+      <!-- رسالة عدم وجود نتائج -->
+      <div id="empty-state" class="hidden bg-white rounded-3xl border border-slate-200 p-12 text-center my-6">
+        <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="M21 21l-4.35-4.35" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-800 mb-2">لم نجد اختصارات مطابقة لبحثك</h3>
+        <p class="text-sm text-slate-500 max-w-md mx-auto mb-6">
+          جرب البحث بكلمات أبسط مثل "نسخ"، "تاريخ"، "جدول"، "شريحة" أو أعد ضبط الفلاتر لعرض جميع الاختصارات.
+        </p>
+        <button type="button" onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition-colors">
+          عرض جميع الاختصارات
+        </button>
+      </div>
+    </section>
 
-App Lab | Create Apps with JavaScript – No Experience Needed
+    <!-- قسم النصائح الذهبية لسرعة الإنجاز -->
+    <section aria-labelledby="pro-tips-heading" class="mt-16 pt-10 border-t border-slate-200">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-2">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full inline-block mb-2">
+            أسرار المحترفين
+          </span>
+          <h2 id="pro-tips-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            نصائح ذهبية لسرعة الإنجاز
+          </h2>
+        </div>
+        <p class="text-sm text-slate-500">حيل ذكية توحد طريقة عملك عبر جميع برامج أوفيس</p>
+      </div>
 
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- نصيحة 1 -->
+        <article class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-100 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">شريط الوصول السريع (Alt + أرقام)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            أضف أكثر أوامرك استخداماً (مثل دمج الخلايا أو تصدير PDF) إلى شريط الوصول السريع أعلى النافذة، ثم اضغط <span dir="ltr" class="inline-block font-mono font-bold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded">Alt</span> لتظهر أرقام تلقائية لكل أداة.
+          </p>
+          <div class="flex items-center gap-1.5 text-xs font-bold text-indigo-700" dir="ltr">
+            <kbd class="kbd-key">Alt</kbd>
+            <span>+</span>
+            <kbd class="kbd-key">1</kbd>
+            <span>/</span>
+            <kbd class="kbd-key">2</kbd>
+            <span>/</span>
+            <kbd class="kbd-key">3</kbd>
+          </div>
+        </article>
 
+        <!-- نصيحة 2 -->
+        <article class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">ناسخ التنسيق الفوري بلوحة المفاتيح</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            بدلاً من النقر المتكرر على أيقونة الفرشاة، انسخ تنسيق أي نص أو شكل في Word وPowerPoint باستخدام <span dir="ltr" class="inline-block font-mono font-bold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded">Ctrl+Shift+C</span> والصقه على أي عنصر آخر بـ <span dir="ltr" class="inline-block font-mono font-bold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded">Ctrl+Shift+V</span>.
+          </p>
+          <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-700" dir="ltr">
+            <kbd class="kbd-key">Ctrl</kbd>
+            <span>+</span>
+            <kbd class="kbd-key">Shift</kbd>
+            <span>+</span>
+            <kbd class="kbd-key">C / V</kbd>
+          </div>
+        </article>
 
+        <!-- نصيحة 3 -->
+        <article class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 border border-amber-100 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">انتبه لاختلاف اختصار Ctrl + M</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            في <strong class="text-ppt">PowerPoint</strong> يقوم <span dir="ltr" class="inline-block font-mono font-bold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded">Ctrl+M</span> بإضافة شريحة جديدة فوراً، بينما في <strong class="text-word">Word</strong> يقوم بزيادة المسافة البادئة للفقرة. لإضافة صفحة جديدة في Word استخدم <span dir="ltr" class="inline-block font-mono font-bold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded">Ctrl+Enter</span>.
+          </p>
+          <div class="flex items-center gap-1.5 text-xs font-bold text-amber-700" dir="ltr">
+            <kbd class="kbd-key">Ctrl</kbd>
+            <span>+</span>
+            <kbd class="kbd-key">M</kbd>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
 
+  <!-- تذييل الصفحة (Footer) -->
+  <footer class="bg-slate-900 text-slate-300 mt-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-right">
+        <p class="text-sm font-bold text-white">دليل اختصارات مايكروسوفت أوفيس الاحترافي</p>
+        <p class="text-xs text-slate-400 mt-1">مصمم لرفع كفاءة العمل اليومي في Word و Excel و PowerPoint</p>
+      </div>
 
-https://studio.code.org/projects/applab/8f84484a-7fc2-4f46-ab14-faf25fe16a61
+      <button
+        type="button"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold border border-slate-700 transition-all"
+      >
+        <span>العودة للأعلى</span>
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- إشعار عائم عند النسخ (Toast Notification) -->
+  <div
+    id="copy-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-900 text-white shadow-2xl border border-slate-700 transition-all duration-300 opacity-0 translate-y-6 pointer-events-none"
+  >
+    <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </span>
+    <div class="text-sm">
+      <span class="font-bold">تم نسخ الاختصار!</span>
+      <span id="toast-shortcut-text" dir="ltr" class="mr-2 font-mono text-xs bg-white/10 px-2 py-0.5 rounded text-blue-300"></span>
+    </div>
+  </div>
+
+  <!-- منطق التطبيق التفاعلي -->
+  <script>
+    // قاعدة بيانات الاختصارات الشاملة (27 اختصاراً دقيقاً موزعة على Word و Excel و PowerPoint)
+    const shortcutsData = [
+      // ==================== Microsoft Word ====================
+      {
+        id: 'w1',
+        app: 'word',
+        workflow: 'formatting',
+        title: 'إنشاء قائمة نقطية سريعة',
+        note: 'يحول الفقرة الحالية أو السطور المحددة فوراً إلى قائمة تعداد نقطي منسقة دون استخدام الفأرة.',
+        winKeys: ['Ctrl', 'Shift', 'L'],
+        macKeys: ['⌘', 'Shift', 'L'],
+        keywords: 'قائمة نقطية تعداد نقاط تنسيق فقرة'
+      },
+      {
+        id: 'w2',
+        app: 'word',
+        workflow: 'formatting',
+        title: 'تطبيق النمط العادي (Normal Style)',
+        note: 'يزيل تنسيقات العناوين ويعيد النص المحدد إلى نمط الفقرة الافتراضي للمستند.',
+        winKeys: ['Ctrl', 'Shift', 'N'],
+        macKeys: ['⌘', 'Shift', 'N'],
+        keywords: 'نمط عادي ازالة التنسيق فقرة افتراضي'
+      },
+      {
+        id: 'w3',
+        app: 'word',
+        workflow: 'formatting',
+        title: 'توسيط النص أو الفقرة',
+        note: 'محاذاة السطر أو الفقرة المحددة في منتصف الصفحة تماماً (مثالي للعناوين الرئيسية).',
+        winKeys: ['Ctrl', 'E'],
+        macKeys: ['⌘', 'E'],
+        keywords: 'توسيط محاذاة وسط عنوان'
+      },
+      {
+        id: 'w4',
+        app: 'word',
+        workflow: 'navigation',
+        title: 'البحث والاستبدال المتقدم',
+        note: 'يفتح نافذة الاستبدال لتغيير كلمة أو عبارة في كامل المستند بنقرة واحدة.',
+        winKeys: ['Ctrl', 'H'],
+        macKeys: ['⌘', 'Shift', 'H'],
+        keywords: 'بحث استبدال تغيير كلمة تعديل'
+      },
+      {
+        id: 'w5',
+        app: 'word',
+        workflow: 'formatting',
+        title: 'تكبير أو تصغير حجم الخط تدريجياً',
+        note: 'يزيد أو ينقص حجم الخط المحدد وفق درجات قائمة الأحجام القياسية بسرعة عالية.',
+        winKeys: ['Ctrl', 'Shift', '> / <'],
+        macKeys: ['⌘', 'Shift', '> / <'],
+        keywords: 'تكبير تصغير حجم الخط خط'
+      },
+      {
+        id: 'w6',
+        app: 'word',
+        workflow: 'navigation',
+        title: 'إدراج فاصل صفحات فوري',
+        note: 'ينقل المؤشر وبقية النص إلى بداية صفحة جديدة نظيفة بدلاً من تكرار الضغط على Enter.',
+        winKeys: ['Ctrl', 'Enter'],
+        macKeys: ['⌘', 'Enter'],
+        keywords: 'فاصل صفحات صفحة جديدة انتقال'
+      },
+      {
+        id: 'w7',
+        app: 'word',
+        workflow: 'data_slides',
+        title: 'إدراج التاريخ الحالي تلقائياً',
+        note: 'يضيف حقل تاريخ اليوم إلى المستند ويمكن تحديثه تلقائياً عند الطباعة أو الفتح.',
+        winKeys: ['Alt', 'Shift', 'D'],
+        macKeys: ['Control', 'Shift', 'D'],
+        keywords: 'تاريخ اليوم ادراج حقل وقت'
+      },
+      {
+        id: 'w8',
+        app: 'word',
+        workflow: 'data_slides',
+        title: 'إدراج ارتباط تشعبي (رابط)',
+        note: 'يربط النص المحدد بموقع إلكتروني أو ملف خارجي أو إشارة مرجعية داخل المستند.',
+        winKeys: ['Ctrl', 'K'],
+        macKeys: ['⌘', 'K'],
+        keywords: 'رابط ارتباط تشعبي موقع لينك'
+      },
+      {
+        id: 'w9',
+        app: 'word',
+        workflow: 'formatting',
+        title: 'نسخ التنسيق ولصقه بين النصوص',
+        note: 'ينسخ خصائص الخط واللون والتباعد من نص ويطبقها على نص آخر (ملاحظة: يختلف عن النسخ العادي).',
+        winKeys: ['Ctrl', 'Shift', 'C / V'],
+        macKeys: ['⌘', 'Shift', 'C / V'],
+        keywords: 'نسخ التنسيق فرشاة لصق تنسيق'
+      },
+
+      // ==================== Microsoft Excel ====================
+      {
+        id: 'e1',
+        app: 'excel',
+        workflow: 'data_slides',
+        title: 'الجمع التلقائي الفوري (AutoSum)',
+        note: 'يدرج دالة SUM تلقائياً أسفل عمود الأرقام أو بجانب الصف ويحدد النطاق الرقمي بذكاء.',
+        winKeys: ['Alt', '='],
+        macKeys: ['⌘', 'Shift', 'T'],
+        keywords: 'جمع تلقائي دالة معادلة حساب SUM مجموع'
+      },
+      {
+        id: 'e2',
+        app: 'excel',
+        workflow: 'data_slides',
+        title: 'تفعيل أو إلغاء التصفية (Filter)',
+        note: 'يضيف أزرار الفرز والتصفية لرؤوس الأعمدة في الجدول أو يزيلها فوراً.',
+        winKeys: ['Ctrl', 'Shift', 'L'],
+        macKeys: ['⌘', 'Shift', 'F'],
+        keywords: 'تصفية فلتر فرز بيانات اعمدة'
+      },
+      {
+        id: 'e3',
+        app: 'excel',
+        workflow: 'formatting',
+        title: 'تحرير الخلية النشطة مباشرة',
+        note: 'يدخلك في وضع تعديل محتوى الخلية أو المعادلة عند نهايتها دون الحاجة للنقر المزدوج بالفأرة.',
+        winKeys: ['F2'],
+        macKeys: ['Control', 'U'],
+        keywords: 'تحرير تعديل خلية معادلة كتابة'
+      },
+      {
+        id: 'e4',
+        app: 'excel',
+        workflow: 'data_slides',
+        title: 'تثبيت مرجع الخلية ($) أو تكرار الإجراء',
+        note: 'أثناء تحرير المعادلة يضيف علامة $ لتثبيت المرجع ($A$1)، وفي وضع التحديد يكرر آخر تنسيق قمت به.',
+        winKeys: ['F4'],
+        macKeys: ['⌘', 'T'],
+        keywords: 'تثبيت مرجع مطلق دولار تكرار اخر اجراء'
+      },
+      {
+        id: 'e5',
+        app: 'excel',
+        workflow: 'data_slides',
+        title: 'إدراج تاريخ اليوم الثابت',
+        note: 'يكتب تاريخ اليوم كقيمة ثابتة داخل الخلية (أضف Shift لإدراج الوقت الحالي).',
+        winKeys: ['Ctrl', ';'],
+        macKeys: ['Control', ';'],
+        keywords: 'تاريخ اليوم وقت خلية ادراج'
+      },
+      {
+        id: 'e6',
+        app: 'excel',
+        workflow: 'navigation',
+        title: 'تحديد عمود كامل أو صف كامل',
+        note: 'استخدم Ctrl+Space لتحديد العمود الحالي بالكامل، وShift+Space لتحديد الصف الحالي بالكامل.',
+        winKeys: ['Ctrl / Shift', 'Space'],
+        macKeys: ['Control / Shift', 'Space'],
+        keywords: 'تحديد عمود صف كامل نطاق'
+      },
+      {
+        id: 'e7',
+        app: 'excel',
+        workflow: 'data_slides',
+        title: 'تحويل النطاق إلى جدول ديناميكي منسق',
+        note: 'يحول البيانات المحددة إلى جدول رسمي (Excel Table) بمزايا التصفية وصف الإجماليات التلقائي.',
+        winKeys: ['Ctrl', 'T'],
+        macKeys: ['⌘', 'T'],
+        keywords: 'جدول منسق بيانات تصميم جدول'
+      },
+      {
+        id: 'e8',
+        app: 'excel',
+        workflow: 'formatting',
+        title: 'بدء سطر جديد داخل نفس الخلية',
+        note: 'ينزل سطراً جديداً داخل الخلية الواحدة بدلاً من الانتقال للخلية التالية كما يفعل مفتاح Enter العادي.',
+        winKeys: ['Alt', 'Enter'],
+        macKeys: ['Option', 'Return'],
+        keywords: 'سطر جديد التفاف النص داخل الخلية'
+      },
+      {
+        id: 'e9',
+        app: 'excel',
+        workflow: 'navigation',
+        title: 'الانتقال السريع إلى حافة البيانات',
+        note: 'يقفز المؤشر فوراً إلى آخر خلية ممتلئة في أي اتجاه (أضف Shift لتحديد كامل النطاق دفعة واحدة).',
+        winKeys: ['Ctrl', 'الأسهم'],
+        macKeys: ['⌘', 'الأسهم'],
+        keywords: 'تنقل سريع اخر صف عمود تحديد نطاق'
+      },
+
+      // ==================== Microsoft PowerPoint ====================
+      {
+        id: 'p1',
+        app: 'powerpoint',
+        workflow: 'navigation',
+        title: 'بدء العرض التقديمي (من البداية / الحالية)',
+        note: 'اضغط F5 لبدء العرض ملء الشاشة من الشريحة الأولى، أو Shift+F5 للبدء من الشريحة المعروضة حالياً.',
+        winKeys: ['F5 / Shift+F5'],
+        macKeys: ['⌘ + Shift + Return'],
+        keywords: 'بدء العرض تشغيل شرائح ملء الشاشة'
+      },
+      {
+        id: 'p2',
+        app: 'powerpoint',
+        workflow: 'data_slides',
+        title: 'إدراج شريحة جديدة فوراً',
+        note: 'يضيف شريحة جديدة مباشرة بعد الشريحة الحالية (تنبيه: في Word يقوم هذا الاختصار بإزاحة الفقرة).',
+        winKeys: ['Ctrl', 'M'],
+        macKeys: ['⌘', 'Shift', 'N'],
+        keywords: 'شريحة جديدة اضافة ادراج شريحة'
+      },
+      {
+        id: 'p3',
+        app: 'powerpoint',
+        workflow: 'data_slides',
+        title: 'تكرار الشريحة أو العنصر المحدد',
+        note: 'ينسخ ويلصق الشريحة أو الشكل المحدد في خطوة واحدة مع الحفاظ على التباعد الهندسي.',
+        winKeys: ['Ctrl', 'D'],
+        macKeys: ['⌘', 'D'],
+        keywords: 'تكرار مضاعفة شريحة شكل عنصر'
+      },
+      {
+        id: 'p4',
+        app: 'powerpoint',
+        workflow: 'formatting',
+        title: 'تجميع أو فك تجميع العناصر والأشكال',
+        note: 'يدمج عدة أشكال وصور في كتلة واحدة لتحريكها معاً (أضف Shift لفك التجميع).',
+        winKeys: ['Ctrl', 'G / Shift+G'],
+        macKeys: ['⌘', 'Option', 'G'],
+        keywords: 'تجميع فك تجميع اشكال عناصر دمج'
+      },
+      {
+        id: 'p5',
+        app: 'powerpoint',
+        workflow: 'navigation',
+        title: 'إظهار أو إخفاء خطوط الإرشاد الذكية',
+        note: 'يعرض خطوط المحاذاة والشبكة لضبط توازن العناصر بدقة احترافية على الشريحة.',
+        winKeys: ['Alt', 'F9'],
+        macKeys: ['Option', 'F9'],
+        keywords: 'خطوط الارشاد الشبكة محاذاة تصميم'
+      },
+      {
+        id: 'p6',
+        app: 'powerpoint',
+        workflow: 'navigation',
+        title: 'تعتيم الشاشة بالأسود أو الأبيض أثناء العرض',
+        note: 'أثناء وضع العرض التقديمي، اضغط B لجعل الشاشة سوداء أو W لجعلها بيضاء لجذب انتباه الجمهور إليك.',
+        winKeys: ['B / W (أثناء العرض)'],
+        macKeys: ['B / W (أثناء العرض)'],
+        keywords: 'شاشة سوداء بيضاء ايقاف مؤقت عرض تقديمي'
+      },
+      {
+        id: 'p7',
+        app: 'powerpoint',
+        workflow: 'formatting',
+        title: 'نسخ ولصق تنسيق الأشكال والنصوص',
+        note: 'ينقل ألوان التعبئة والحدود والظلال ونوع الخط من شكل إلى آخر بضغطة زر.',
+        winKeys: ['Ctrl', 'Shift', 'C / V'],
+        macKeys: ['⌘', 'Shift', 'C / V'],
+        keywords: 'نسخ تنسيق شكل الوان حدود فرشاة'
+      },
+      {
+        id: 'p8',
+        app: 'powerpoint',
+        workflow: 'formatting',
+        title: 'تحريك العناصر بدقة متناهية (1 بكسل)',
+        note: 'يحرك الشكل أو مربع النص المحدد بمقدار بكسل واحد فقط بدلاً من القفزات الكبيرة للأسهم العادية.',
+        winKeys: ['Ctrl', 'الأسهم'],
+        macKeys: ['Option', 'الأسهم'],
+        keywords: 'تحريك دقيق محاذاة شكل بكسل'
+      },
+      {
+        id: 'p9',
+        app: 'powerpoint',
+        workflow: 'data_slides',
+        title: 'إدراج مربع نص جديد على الشريحة',
+        note: 'يجهز مؤشر الرسم لإضافة مربع نص حر في أي مكان داخل الشريحة بسرعة.',
+        winKeys: ['Alt', 'N', 'X'],
+        macKeys: ['Control', '⌘', 'X'],
+        keywords: 'مربع نص كتابة اضافة نص شريحة'
+      }
+    ];
+
+    // حالة التطبيق
+    let currentOS = 'windows';
+    let currentApp = 'all';
+    let currentWorkflow = 'all';
+    let searchQuery = '';
+    let toastTimeout = null;
+
+    // بيانات المظهر الخاصة بكل تطبيق
+    const appMeta = {
+      word: {
+        name: 'Word',
+        arName: 'وورد',
+        letter: 'W',
+        badgeBg: 'bg-word-light',
+        badgeText: 'text-word',
+        badgeBorder: 'border-word-border',
+        iconBg: 'bg-word',
+        hoverBorder: 'hover:border-blue-400'
+      },
+      excel: {
+        name: 'Excel',
+        arName: 'إكسل',
+        letter: 'X',
+        badgeBg: 'bg-excel-light',
+        badgeText: 'text-excel',
+        badgeBorder: 'border-excel-border',
+        iconBg: 'bg-excel',
+        hoverBorder: 'hover:border-emerald-400'
+      },
+      powerpoint: {
+        name: 'PowerPoint',
+        arName: 'باوربوينت',
+        letter: 'P',
+        badgeBg: 'bg-ppt-light',
+        badgeText: 'text-ppt',
+        badgeBorder: 'border-ppt-border',
+        iconBg: 'bg-ppt',
+        hoverBorder: 'hover:border-orange-400'
+      }
+    };
+
+    const workflowLabels = {
+      formatting: 'التنسيق والتحرير',
+      navigation: 'التنقل والعرض',
+      data_slides: 'الجداول والدوال والشرائح'
+    };
+
+    // تحديث عدادات التبويبات
+    function updateCounters() {
+      document.getElementById('count-all').textContent = shortcutsData.length;
+      document.getElementById('count-word').textContent = shortcutsData.filter(s => s.app === 'word').length;
+      document.getElementById('count-excel').textContent = shortcutsData.filter(s => s.app === 'excel').length;
+      document.getElementById('count-powerpoint').textContent = shortcutsData.filter(s => s.app === 'powerpoint').length;
+    }
+
+    // التبديل بين نظام Windows و Mac
+    function setOS(os) {
+      currentOS = os;
+      const winBtn = document.getElementById('os-win-btn');
+      const macBtn = document.getElementById('os-mac-btn');
+
+      if (os === 'windows') {
+        winBtn.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all bg-white text-slate-900 shadow-sm';
+        macBtn.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all text-slate-300 hover:text-white';
+      } else {
+        macBtn.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all bg-white text-slate-900 shadow-sm';
+        winBtn.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all text-slate-300 hover:text-white';
+      }
+
+      renderShortcuts();
+    }
+
+    // تصفية حسب التطبيق
+    function setAppFilter(app) {
+      currentApp = app;
+      const tabs = document.querySelectorAll('.app-tab');
+
+      tabs.forEach(tab => {
+        const tabApp = tab.getAttribute('data-app');
+        const isSelected = tabApp === app;
+
+        if (isSelected) {
+          if (tabApp === 'all') {
+            tab.className = 'app-tab active shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-slate-900 text-white shadow-sm';
+          } else if (tabApp === 'word') {
+            tab.className = 'app-tab active shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-word text-white shadow-sm';
+          } else if (tabApp === 'excel') {
+            tab.className = 'app-tab active shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-excel text-white shadow-sm';
+          } else if (tabApp === 'powerpoint') {
+            tab.className = 'app-tab active shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-ppt text-white shadow-sm';
+          }
+        } else {
+          tab.className = 'app-tab shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200/70';
+        }
+      });
+
+      renderShortcuts();
+    }
+
+    // تصفية حسب نوع المهمة
+    function setWorkflowFilter(workflow) {
+      currentWorkflow = workflow;
+      const tabs = document.querySelectorAll('.workflow-tab');
+
+      tabs.forEach(tab => {
+        const isSelected = tab.getAttribute('data-workflow') === workflow;
+        if (isSelected) {
+          tab.className = 'workflow-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs';
+        } else {
+          tab.className = 'workflow-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100';
+        }
+      });
+
+      renderShortcuts();
+    }
+
+    // إعادة ضبط كافة الفلاتر
+    function resetAllFilters() {
+      searchQuery = '';
+      const searchInput = document.getElementById('search-input');
+      searchInput.value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      setAppFilter('all');
+      setWorkflowFilter('all');
+    }
+
+    // مسح مربع البحث
+    function clearSearch() {
+      searchQuery = '';
+      const searchInput = document.getElementById('search-input');
+      searchInput.value = '';
+      searchInput.focus();
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderShortcuts();
+    }
+
+    // بناء عناصر <kbd> للاختصار من اليسار لليمين
+    function buildKeysHTML(keysArray) {
+      return keysArray
+        .map(key => `<kbd class="kbd-key">${key}</kbd>`)
+        .join('<span class="text-slate-400 font-bold text-xs mx-0.5">+</span>');
+    }
+
+    // نسخ الاختصار إلى الحافظة وعرض الإشعار
+    function copyShortcut(shortcutText, event) {
+      if (event) {
+        event.stopPropagation();
+      }
+
+      // استخدام textarea مؤقت لضمان العمل داخل جميع المتصفحات وإطارات المعاينة
+      const tempInput = document.createElement('textarea');
+      tempInput.value = shortcutText;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'absolute';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shortcutText);
+        }
+      }
+
+      document.body.removeChild(tempInput);
+      showToast(shortcutText);
+    }
+
+    // إظهار الإشعار العائم
+    function showToast(shortcutText) {
+      const toast = document.getElementById('copy-toast');
+      const toastText = document.getElementById('toast-shortcut-text');
+      toastText.textContent = shortcutText;
+
+      toast.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeout) {
+        clearTimeout(toastTimeout);
+      }
+
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none');
+      }, 2400);
+    }
+
+    // عرض البطاقات المفلترة
+    function renderShortcuts() {
+      const grid = document.getElementById('shortcuts-grid');
+      const emptyState = document.getElementById('empty-state');
+      const resultsSummary = document.getElementById('results-summary');
+
+      const normalizedQuery = searchQuery.trim().toLowerCase();
+
+      const filtered = shortcutsData.filter(item => {
+        const matchesApp = currentApp === 'all' || item.app === currentApp;
+        const matchesWorkflow = currentWorkflow === 'all' || item.workflow === currentWorkflow;
+
+        if (!matchesApp || !matchesWorkflow) return false;
+        if (!normalizedQuery) return true;
+
+        const keysStr = (currentOS === 'windows' ? item.winKeys : item.macKeys).join(' ').toLowerCase();
+        const searchableText = `${item.title} ${item.note} ${item.keywords} ${item.app} ${appMeta[item.app].arName} ${keysStr}`.toLowerCase();
+
+        return searchableText.includes(normalizedQuery);
+      });
+
+      // تحديث نص ملخص النتائج
+      if (filtered.length === shortcutsData.length) {
+        resultsSummary.textContent = `يتم عرض جميع الاختصارات (${filtered.length} اختصاراً)`;
+      } else {
+        resultsSummary.textContent = `تم العثور على ${filtered.length} اختصار من أصل ${shortcutsData.length}`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(item => {
+        const meta = appMeta[item.app];
+        const activeKeys = currentOS === 'windows' ? item.winKeys : item.macKeys;
+        const plainShortcut = activeKeys.join(' + ');
+
+        return `
+          <article
+            onclick="copyShortcut('${plainShortcut.replace(/'/g, "\\'")}')"
+            tabindex="0"
+            role="button"
+            aria-label="${item.title} - انقر لنسخ الاختصار ${plainShortcut}"
+            onkeydown="if(event.key==='Enter' || event.key===' '){ event.preventDefault(); copyShortcut('${plainShortcut.replace(/'/g, "\\'")}'); }"
+            class="shortcut-card group bg-white rounded-2xl p-5 border border-slate-200/90 ${meta.hoverBorder} flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <div>
+              <!-- الصف العلوي: شارة التطبيق ووسم المهمة وزر النسخ -->
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-extrabold ${meta.badgeBg} ${meta.badgeText} border ${meta.badgeBorder}">
+                    <span class="w-4 h-4 rounded ${meta.iconBg} text-white text-[10px] flex items-center justify-center">${meta.letter}</span>
+                    <span>${meta.name}</span>
+                  </span>
+                  <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                    ${workflowLabels[item.workflow]}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="copyShortcut('${plainShortcut.replace(/'/g, "\\'")}', event)"
+                  title="نسخ الاختصار"
+                  aria-label="نسخ الاختصار"
+                  class="p-2 rounded-xl text-slate-400 group-hover:text-slate-700 group-hover:bg-slate-100 transition-colors shrink-0"
+                >
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- عنوان الوظيفة -->
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2 group-hover:text-blue-900 transition-colors">
+                ${item.title}
+              </h3>
+
+              <!-- الشرح العملي المختصر -->
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+                ${item.note}
+              </p>
+            </div>
+
+            <!-- شريط مفاتيح الاختصار من اليسار لليمين -->
+            <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-slate-400 group-hover:text-blue-600 transition-colors">
+                انقر للنسخ
+              </span>
+              <div dir="ltr" class="flex items-center flex-wrap justify-end gap-1">
+                ${buildKeysHTML(activeKeys)}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // مستمع حدث الكتابة في شريط البحث
+    document.getElementById('search-input').addEventListener('input', function (e) {
+      searchQuery = e.target.value;
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderShortcuts();
+    });
+
+    // التهيئة الأولية عند تحميل الصفحة
+    updateCounters();
+    renderShortcuts();
+  </script>
+</body>
+</html>
+
